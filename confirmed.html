@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 주소에 담긴 인증 코드가 다른 곳으로 전달되지 않게 한다 -->
+  <meta name="referrer" content="no-referrer">
+  <title>GETEXP 이메일 인증</title>
+  <style>
+    :root { --green: #2e7d32; --ink: #17231a; --muted: #5b6b5e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: system-ui, "Malgun Gothic", sans-serif; color: var(--ink);
+      background: linear-gradient(160deg, #e8f5e9, #f9fbf7 55%, #fff8e1);
+      word-break: keep-all;
+    }
+    main {
+      width: 100%; max-width: 420px; padding: 40px 32px; text-align: center;
+      background: #fff; border-radius: 24px; box-shadow: 0 18px 50px rgba(23, 60, 30, .12);
+    }
+    .brand { font-weight: 800; letter-spacing: .22em; color: var(--green); font-size: 15px; }
+    .mark {
+      width: 88px; height: 88px; margin: 28px auto 20px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--green); color: #fff; font-size: 44px;
+    }
+    h1 { font-size: 24px; margin-bottom: 12px; }
+    p { color: var(--muted); line-height: 1.7; }
+    .button {
+      display: block; margin-top: 28px; padding: 16px; border-radius: 14px;
+      background: var(--green); color: #fff; font-weight: 700; text-decoration: none;
+    }
+    .slogan { margin-top: 24px; font-size: 13px; }
+    .failed .mark { background: #c62828; }
+  </style>
+</head>
+<body>
+  <main id="card">
+    <div class="brand">GETEXP</div>
+    <div class="mark" id="mark" aria-hidden="true">✓</div>
+    <h1 id="title">이메일 인증 완료!</h1>
+    <p id="detail">휴대폰의 GETEXP 앱에서<br>로그인해 주세요.<br>첫 경험치가 기다려요!</p>
+    <a class="button" id="open" href="getexp://login-callback">GETEXP 앱 열기</a>
+    <p class="slogan">직접 겪고, 내 것으로</p>
+  </main>
+  <script>
+    // 인증 결과(코드 또는 오류)를 앱으로 그대로 넘긴다
+    const query = location.search;
+    document.getElementById('open').href = 'getexp://login-callback' + query;
+
+    const failed = new URLSearchParams(query).has('error')
+      || location.hash.includes('error=');
+    if (failed) {
+      document.getElementById('card').className = 'failed';
+      document.getElementById('mark').textContent = '!';
+      document.getElementById('title').textContent = '인증 링크를 쓸 수 없어요';
+      document.getElementById('detail').textContent =
+        '링크가 만료됐거나 이미 사용됐습니다. 앱에서 로그인해 보고, 안 되면 메일을 다시 받아 주세요.';
+    }
+  </script>
+</body>
+</html>
